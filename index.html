@@ -37,6 +37,10 @@ h1,h2,h3{font-family:var(--lato);font-weight:700;line-height:1.05;letter-spacing
 .ks-banner{background:var(--gold);color:#24435c}
 .ks-banner h1{font-size:clamp(32px,4.8vw,50px);font-variant-caps:small-caps;letter-spacing:.01em;color:#24435c}
 .ks-banner p{max-width:70ch;color:#24435c}
+.ks-titlerow{display:flex;align-items:center}
+.ks-logo{color:#24435c;--fa-primary-color:#24435c;--fa-secondary-color:#24435c;--fa-secondary-opacity:.4;flex:none}
+.fa-on .ks-logo{margin-right:.3em}
+@media(max-width:600px){.ks-logo.fa-3x{font-size:2em}}
 .ks-nav{background:#24435c;--bs-navbar-padding-y:10px;--bs-navbar-color:#fff;--bs-navbar-hover-color:#fff;--bs-navbar-active-color:var(--ink);--bs-navbar-brand-color:#fff;--bs-navbar-brand-hover-color:#fff;--bs-navbar-nav-link-padding-x:16px;--bs-navbar-toggler-border-color:rgba(255,255,255,.35)}
 .ks-nav .navbar-brand{font-weight:700;font-size:18px}
 .ks-nav .navbar-nav{--bs-nav-link-padding-y:12px;--bs-nav-link-font-weight:700;gap:4px}
@@ -138,7 +142,7 @@ details summary{font-weight:700;cursor:pointer;margin-top:16px}
 <body>
 <header class="ks-banner pt-4 pb-3">
   <div class="container-xl">
-    <h1>Violin Trainer</h1>
+    <div class="ks-titlerow"><i class="fa-sharp-duotone fa-3x fa-light fa-violin ks-logo" aria-hidden="true"></i><h1>Violin Trainer</h1></div>
     <p class="mb-0 mt-1">Read the note, find the string, place the finger. First position, treble clef.</p>
   </div>
 </header>

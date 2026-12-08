@@ -1,4 +1,4 @@
-# Violin Note Reading
+# Violin Trainer
 
 First-position note-reading practice for beginning violinists: read a note on the treble staff, then name the string it's played on and the finger that plays it.
 
@@ -12,4 +12,4 @@ First-position note-reading practice for beginning violinists: read a note on th
 
 A single self-contained `index.html` (Bootstrap 5.3 and Google Fonts from CDNs), served with GitHub Pages. Scores are saved in each browser's local storage.
 
-A companion to [Music Theory Basic Training](https://github.com/mharden-hhs/key-signature-studio).
+A companion to [Guitar Trainer](https://github.com/mharden-hhs/guitar-trainer), [Bass Trainer](https://github.com/mharden-hhs/bass-trainer) and [Music Theory Basic Training](https://github.com/mharden-hhs/key-signature-studio).

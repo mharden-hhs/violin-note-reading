@@ -15,6 +15,7 @@ set();mq.addEventListener?.('change',set);new MutationObserver(set).observe(r,{a
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300&family=Noto+Music&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Bravura';src:url(https://cdn.jsdelivr.net/npm/@fontsource/bravura@5.3.1/files/bravura-latin-400-normal.woff2) format('woff2'),url(https://cdn.jsdelivr.net/npm/@fontsource/bravura@5.3.1/files/bravura-latin-400-normal.woff) format('woff');font-display:block}
 /* VOICE everyday practice tool for beginning violinists: clear, friendly, encouraging
    IDEA a method-book page: an engraved staff above a taped violin fingerboard
    PICTURE the live staff drawn large, and the fingerboard showing exactly where the note is played
@@ -95,7 +96,7 @@ h1,h2,h3{font-family:var(--lato);font-weight:700;line-height:1.05;letter-spacing
 .staff .hit:focus-visible{fill:var(--sel);fill-opacity:.12}
 .staff .fnum{font:700 15px var(--lato);fill:var(--wine2)}
 .staff .nname{font:700 15px var(--lato)}
-.staff .ts{font:900 30px var(--lato);fill:var(--ink)}
+.staff .ts{font-family:Bravura;font-weight:400;font-size:64px;fill:var(--ink)}
 .staff .glab{font:700 13px var(--lato);fill:var(--soft)}
 .staff .gl{stroke:var(--goldd);stroke-width:2}
 .big{font-weight:700;font-family:var(--lato);font-size:clamp(34px,5vw,48px);line-height:1.05}
@@ -262,7 +263,7 @@ details summary{font-weight:700;cursor:pointer;margin-top:16px}
 
 </main>
 <footer class="border-top py-3 small text-body-secondary"><div class="container-xl d-flex flex-wrap gap-3 align-items-center justify-content-between">
-  <div style="max-width:80ch"><strong>Note:</strong> Scores are saved in this browser only. This app was developed by <a href="mailto:mharden@hanoverschools.org">Matt Harden</a>.<br><span id="app-version">Version 1.0.2 · Last updated December 8, 2026</span></div>
+  <div style="max-width:80ch"><strong>Note:</strong> Scores are saved in this browser only. This app was developed by <a href="mailto:mharden@hanoverschools.org">Matt Harden</a>.<br><span id="app-version">Version 1.0.3 · Last updated December 8, 2026</span></div>
   <div class="d-flex align-items-center gap-2"><span id="reset-done" class="text-body-secondary" aria-live="polite"></span><button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#reset-modal"><i class="fa-duotone fa-light fa-rotate-left fa-fw ico" aria-hidden="true"></i>Reset all scores</button></div>
 </div></footer>
 
@@ -338,7 +339,7 @@ function staff(svg,o){
   svg._o=o;const W=+svg.viewBox.baseVal.width,H=+svg.viewBox.baseVal.height,bot=o.bot||118,y=i=>bot-(i-30)*SP;
   let h='',x=68;const sig=LV.sig;
   const sigH=sig.map(l=>{const s=sharp(x+5,y(SHI[SH.indexOf(l)]));x+=17;return s}).join('');
-  if(o.time){h+=`<text class="ts" x="${x+12}" y="${bot-37}" text-anchor="middle">4</text><text class="ts" x="${x+12}" y="${bot-5}" text-anchor="middle">4</text>`;x+=30}
+  if(o.time){const tsg=v=>[...String(v)].map(c=>String.fromCharCode(0xE080+(+c))).join('');h+=`<text class="ts" x="${x+20}" y="${bot-48}" text-anchor="middle">${tsg(4)}</text><text class="ts" x="${x+20}" y="${bot-16}" text-anchor="middle">${tsg(4)}</text>`;x+=40}
   const N=o.notes,x0=Math.max(x+30,96),pos=[];let u=0;
   /* quarter-note stems: up (right side) below the middle line, down (left side) from it up; long enough to reach the middle line from ledger notes */
   const stem=n=>{const ny=y(n.i),up=n.i<34;return up?{up,x:7.4,y1:ny-1.5,y2:Math.min(ny-56,y(34))}:{up,x:-7.4,y1:ny+1.5,y2:Math.max(ny+56,y(34))}};
